@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>FocusNow - 통합 집중 플랫폼</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="dark-mode" id="app-body">
+
+    <div id="lock-overlay" class="overlay" style="display:none;">
+        <div class="modal-card">
+            <span id="lock-icon" class="big-icon">🔒</span>
+            <h1 id="lock-title">집중 완료!</h1>
+            <p id="lock-msg">이제 휴식 시간이 시작됩니다.</p>
+            <button class="btn-primary" onclick="closeLock()">확인</button>
+        </div>
+    </div>
+
+    <div id="mindful-modal" class="overlay" style="display:none;">
+        <div class="modal-card">
+            <h2>🖐️ 정말 지금 시작할까요?</h2>
+            <p>공부에 방해되는 앱을 잠시 멀리하세요.</p>
+            <div class="btn-group">
+                <button class="btn-primary" onclick="startFocusSession()">네, 집중할게요!</button>
+                <button class="btn-sub" onclick="closeMindful()">아니요</button>
+            </div>
+        </div>
+    </div>
+
+    <header class="gnb">
+        <div class="logo">FocusNow</div>
+        <nav>
+            <a href="javascript:void(0)" id="nav-timer" class="active" onclick="showPage('timer')">타이머</a>
+            <a href="javascript:void(0)" id="nav-stats" onclick="showPage('stats')">통계 리포트</a>
+        </nav>
+        <div class="header-tools">
+            <button class="btn-theme" onclick="toggleTheme()">🌓 모드 변경</button>
+            <div class="vol-control">🔊 <input type="range" id="vol" min="0" max="1" step="0.1" value="0.5"></div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div id="page-timer" class="page-content">
+            <div class="main-layout">
+                <section class="widget focus-widget">
+                    <div class="widget-header">
+                        <span id="session-type-label" class="status-badge">집중 모드</span>
+                    </div>
+                    <h1 id="focus-display" class="large-clock">25:00</h1>
+                    
+                    <div class="config-row">
+                        <div class="input-box"><span>집중</span><input type="number" id="set-focus" value="25">분</div>
+                        <div class="input-box"><span>휴식</span><input type="number" id="set-break" value="5">분</div>
+                    </div>
+
+                    <div class="control-main">
+                        <button id="btn-focus-toggle" class="btn-run" onclick="handleFocusToggle()">집중 시작</button>
+                        <button class="btn-stop" onclick="resetFocus()">세션 초기화</button>
+                    </div>
+                </section>
+
+                <aside class="side-widgets">
+                    <article class="widget">
+                        <div class="widget-header"><span class="widget-title">⏱️ 일반 타이머</span></div>
+                        <h2 id="simple-display" class="mid-clock">10:00</h2>
+                        <div class="simple-config">
+                            <input type="number" id="set-simple" value="10"> 분
+                            <button onclick="applySimple()" class="btn-small">설정</button>
+                        </div>
+                        <div class="simple-btns">
+                            <button id="btn-simple-toggle" class="btn-simple-run" onclick="handleSimpleToggle()">시작</button>
+                            <button onclick="resetSimple()" class="btn-reset">리셋</button>
+                        </div>
+                    </article>
+
+                    <article class="widget">
+                        <div class="widget-header"><span class="widget-title">오늘 공부 요약</span></div>
+                        <div class="sum-grid">
+                            <div class="sum-item"><span>세션</span><strong id="stat-sessions">0회</strong></div>
+                            <div class="sum-item"><span>시간</span><strong id="stat-time">0분</strong></div>
+                        </div>
+                    </article>
+                </aside>
+            </div>
+
+            <div class="bottom-layout">
+                <section class="widget">
+                    <div class="widget-header"><span class="widget-title">📅 시험 디데이</span></div>
+                    <div id="dday-list" class="item-list"></div>
+                    <div class="add-row">
+                        <input type="text" id="dn" placeholder="시험명">
+                        <input type="date" id="dd">
+                        <button onclick="addDday()">+</button>
+                    </div>
+                </section>
+
+                <section class="widget">
+                    <div class="widget-header"><span class="widget-title">✅ 오늘 할 일</span></div>
+                    <ul id="todo-list" class="todo-list"></ul>
+                    <div class="add-row">
+                        <input type="text" id="ti" placeholder="할 일 입력">
+                        <button onclick="addTodo()">추가</button>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <div id="page-stats" class="page-content" style="display:none;">
+            <section class="widget">
+                <h2>📈 집중 세션 타임라인</h2>
+                <div id="history-log" class="stats-log"></div>
+            </section>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/timer.js') }}"></script>
+</body>
+</html>
